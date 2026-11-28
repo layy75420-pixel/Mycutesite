@@ -1,0 +1,122 @@
+/* Google Fonts မှ ချစ်စရာ စာလုံးပုံစံကို ခေါ်ယူခြင်း */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Fredoka', sans-serif, 'Segoe UI';
+}
+
+body {
+    /* နောက်ခံဓာတ်ပုံနှင့် အပေါ်မှ အရောင်ခပ်ပါးပါး အုပ်ခြင်း */
+    background-image: linear-gradient(rgba(239, 227, 234, 0.45), rgba(211, 209, 210, 0.65)), url('photo_2026-11-15_11-44-09.jpg');
+    
+    /* ဓာတ်ပုံကို Screen တစ်ခုလုံး ကွက်တိပြည့်နေအောင် ညှိခြင်း */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.phone-container {
+    width: 100%;
+    max-width: 440px;
+    padding: 15px;
+}
+
+.pin-box {
+    background: #ffffff;
+    padding: 35px 25px;
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+.pin-box h2 {
+    color: #222;
+    font-size: 1.4rem;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #777;
+    font-size: 0.85rem;
+    margin-bottom: 25px;
+}
+
+/* PIN အစက်လေး ၄ စက် ဒီဇိုင်း */
+.pin-dots {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid #2a5298;
+    background: transparent;
+    transition: background 0.2s, transform 0.2s;
+}
+
+/* ဂဏန်းနှိပ်လိုက်ရင် အစက်လေး အရောင်ပြည့်သွားမည့် ဒီဇိုင်း */
+.dot.filled {
+    background: #2a5298;
+    transform: scale(1.1);
+}
+
+.error-text {
+    color: #e74c3c;
+    font-size: 0.85rem;
+    height: 20px; /* စာသားမရှိချိန်မှာ နေရာမရွေ့အောင် အမြင့်သတ်မှတ်ထားသည် */
+    margin-bottom: 15px;
+}
+
+/* ဂဏန်းခလုတ် ဇယားကွက် (Grid Layout) */
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    justify-items: center;
+}
+
+.key {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: none;
+    background: #fff5f5;
+    color: #222;
+    font-size: 1.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    user-select: none;
+}
+
+.key:hover {
+    background: #e2e6ec;
+}
+
+/* ခလုတ်နှိပ်လိုက်ချိန် ကျုံ့ဝင်သွားမည့် ခံစားချက် */
+.key:active {
+    transform: scale(0.92);
+    background: #d0d7e2;
+}
+
+/* Clear (C) နှင့် Backspace (⌫) ခလုတ်အရောင် */
+.action-key {
+    background: transparent;
+    color: #2a5298;
+    font-size: 1.2rem;
+}
+
+.action-key:hover {
+    background: #f1f3f6;
+}

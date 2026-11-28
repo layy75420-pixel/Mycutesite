@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Something For You 💖</title>
+    <link rel="stylesheet" href="gift.css">
+</head>
+<body>
+
+    <div id="heartContainer" class="heart-container"></div>
+
+    <div class="scene">
+        <!-- အပေါ်ညာဘက်ခြမ်းမှ စာသားနှင့် Realistic 3D အသဲပုံ -->
+        <div class="target-area" id="targetArea">
+            <p class="aesthetic-text">a little something, for you</p>
+            <div class="pink-glow"></div>
+
+            <!-- အသဲပုံ + စိုက်ဝင်မည့် မြားတံတို့ အတူတကွ ပြုတ်ကျမည့် Container -->
+            <div class="heart-fall-wrapper" id="heartFallWrapper">
+                <div class="heart-wrapper" id="heart3d">
+                    <svg class="realistic-heart-svg" viewBox="0 0 220 200">
+                        <defs>
+                            <radialGradient id="heartBodyGrad" cx="35%" cy="28%" r="70%">
+                                <stop offset="0%" stop-color="#ff9ebb" />
+                                <stop offset="35%" stop-color="#ff3b77" />
+                                <stop offset="78%" stop-color="#d81159" />
+                                <stop offset="100%" stop-color="#8f0d3c" />
+                            </radialGradient>
+
+                            <linearGradient id="glossHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.75" />
+                                <stop offset="60%" stop-color="#ffffff" stop-opacity="0.15" />
+                                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                            </linearGradient>
+
+                            <filter id="heartShadow" x="-20%" y="-20%" width="140%" height="140%">
+                                <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#b5174c" flood-opacity="0.32" />
+                            </filter>
+                        </defs>
+
+                        <path filter="url(#heartShadow)"
+                              d="M110 182
+                                 C110 182 22 124 22 64
+                                 C22 33 46 14 73 14
+                                 C92 14 105 25 110 38
+                                 C115 25 128 14 147 14
+                                 C174 14 198 33 198 64
+                                 C198 124 110 182 110 182 Z"
+                              fill="url(#heartBodyGrad)" />
+
+                        <ellipse cx="66" cy="52" rx="26" ry="15" transform="rotate(-28 66 52)"
+                                 fill="url(#glossHighlight)" />
+
+                        <ellipse cx="144" cy="44" rx="14" ry="8" transform="rotate(22 144 44)"
+                                 fill="url(#glossHighlight)" opacity="0.7" />
+                    </svg>
+                </div>
+
+                <!-- အသဲပုံထဲ စိုက်ဝင်နေမည့် မြားတံ (ထိမှန်ချိန်တွင် ပေါ်လာပြီး အသဲပုံနှင့်အတူ ပြုတ်ကျမည်) -->
+                <svg class="stuck-arrow-svg" id="stuckArrow" viewBox="0 0 180 180">
+                    <defs>
+                        <linearGradient id="stuckShaftGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#6e5656" />
+                            <stop offset="50%" stop-color="#2c1e1e" />
+                            <stop offset="100%" stop-color="#140c0c" />
+                        </linearGradient>
+                        <linearGradient id="stuckTipGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#f3d078" />
+                            <stop offset="60%" stop-color="#c6933a" />
+                            <stop offset="100%" stop-color="#7c5517" />
+                        </linearGradient>
+                    </defs>
+
+                    <!-- မြားအရိုး (အသဲပုံအလယ်သို့ စိုက်ဝင်နေပုံ) -->
+                    <line x1="20" y1="150" x2="105" y2="65"
+                          stroke="url(#stuckShaftGrad)" stroke-width="3.4" stroke-linecap="round" />
+                    <!-- မြားအမြီး ပန်းရောင် အမွေးတောင် -->
+                    <path d="M20 150 L10 154 L16 160 Z" fill="#e6396b" />
+                    <path d="M20 150 L14 164 L24 156 Z" fill="#c9184a" />
+                    <!-- မြားထိပ်ဖူး (အသဲပုံအတွင်း စိုက်ဝင်နေသည်) -->
+                    <polygon points="114,56 98,63 107,72" fill="url(#stuckTipGrad)" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- အောက်ဘယ်ဘက်ခြမ်းမှ Realistic လေးနှင့်မြား -->
+        <div class="bow-area" id="bowArea" onclick="startPullAndShoot()" title="မြားဆွဲပြီး ပစ်ရန် နှိပ်ပါ">
+            <svg class="realistic-bow-svg" viewBox="0 0 180 180">
+                <defs>
+                    <linearGradient id="bowLimbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#4a3838" />
+                        <stop offset="50%" stop-color="#231717" />
+                        <stop offset="100%" stop-color="#120b0b" />
+                    </linearGradient>
+
+                    <linearGradient id="shaftGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#6e5656" />
+                        <stop offset="50%" stop-color="#2c1e1e" />
+                        <stop offset="100%" stop-color="#140c0c" />
+                    </linearGradient>
+
+                    <linearGradient id="tipGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#f3d078" />
+                        <stop offset="60%" stop-color="#c6933a" />
+                        <stop offset="100%" stop-color="#7c5517" />
+                    </linearGradient>
+
+                    <filter id="propShadow" x="-25%" y="-25%" width="150%" height="150%">
+                        <feDropShadow dx="2" dy="7" stdDeviation="4" flood-color="#4a2c2c" flood-opacity="0.28" />
+                    </filter>
+                </defs>
+
+                <!-- လေးကိုင်းနှင့် လေးကြိုးအုပ်စု -->
+                <g id="bowFrame">
+                    <line id="strTop" x1="48" y1="22" x2="32" y2="138"
+                          stroke="#8d7777" stroke-width="1.3" stroke-linecap="round" opacity="0.85" />
+                    <line id="strBot" x1="32" y1="138" x2="152" y2="124"
+                          stroke="#8d7777" stroke-width="1.3" stroke-linecap="round" opacity="0.85" />
+
+                    <path filter="url(#propShadow)"
+                          d="M48 22 C24 68, 20 112, 32 138 C64 156, 108 150, 152 124"
+                          fill="none" stroke="url(#bowLimbGrad)" stroke-width="5.5" stroke-linecap="round" />
+
+                    <path d="M58 136 C72 143, 88 143, 102 139"
+                          fill="none" stroke="#180f0f" stroke-width="7.5" stroke-linecap="round" />
+
+                    <circle cx="48" cy="22" r="3.5" fill="#1a1010" />
+                    <circle cx="152" cy="124" r="3.5" fill="#1a1010" />
+                </g>
+
+                <!-- ပစ်လွှတ်မည့် မြားတံ -->
+                <g id="arrowGroup" filter="url(#propShadow)">
+                    <line x1="28" y1="142" x2="112" y2="58"
+                          stroke="url(#shaftGrad)" stroke-width="3.2" stroke-linecap="round" />
+
+                    <path d="M28 142 L18 146 L24 152 Z" fill="#e6396b" />
+                    <path d="M28 142 L22 156 L32 148 Z" fill="#c9184a" />
+
+                    <polygon points="122,48 106,55 115,64" fill="url(#tipGrad)" />
+                </g>
+            </svg>
+
+            <span class="tap-hint" id="tapHint">Tap bow to pull & shoot 💘</span>
+        </div>
+    </div>
+
+    <script>
+        let isBusy = false;
+
+        // အဆင့် ၁: မြားကို နောက်သို့ ဆွဲတင်းပြီး အဆင့် ၂: အရှိန်ဖြင့် ပစ်လွှတ်ခြင်း
+        function startPullAndShoot() {
+            if (isBusy) return;
+            isBusy = true;
+
+            const arrowGroup = document.getElementById('arrowGroup');
+            const bowFrame = document.getElementById('bowFrame');
+            const strTop = document.getElementById('strTop');
+            const strBot = document.getElementById('strBot');
+            const tapHint = document.getElementById('tapHint');
+
+            tapHint.style.opacity = '0';
+
+            // --- အဆင့် (၁): မြားတံနှင့် လေးကြိုးကို နောက်ဘက်သို့ ဆွဲတင်းခြင်း (Pull Back) ---
+            arrowGroup.style.transition = "transform 0.32s cubic-bezier(0.2, 0.8, 0.4, 1)";
+            arrowGroup.style.transformOrigin = "22px 148px";
+            arrowGroup.style.transform = "translate(-18px, 18px)";
+
+            // လေးကြိုး နောက်ဆွဲသွားသည့်ပုံစံ
+            strTop.setAttribute('x2', '14');
+            strTop.setAttribute('y2', '156');
+            strBot.setAttribute('x1', '14');
+            strBot.setAttribute('y1', '156');
+
+            // 0.34 စက္ကန့်အကြာ ဆွဲတင်းပြီးချိန်တွင် အရှိန်ဖြင့် ပစ်လွှတ်မည်
+            setTimeout(() => {
+                releaseArrow(arrowGroup, bowFrame, strTop, strBot);
+            }, 340);
+        }
+
+        // --- အဆင့် (၂): အရှိန်ပြင်းပြင်း ပစ်လွှတ်ပြီး အသဲပုံထဲ စိုက်ဝင်စေခြင်း ---
+        function releaseArrow(arrowGroup, bowFrame, strTop, strBot) {
+            const heart = document.getElementById('heart3d');
+            const stuckArrow = document.getElementById('stuckArrow');
+            const heartFallWrapper = document.getElementById('heartFallWrapper');
+
+            // လေးကြိုး ပြန်တင်းသွားခြင်း နှင့် လေးကိုင်း ပြန်ကန်ခြင်း (Recoil)
+            strTop.setAttribute('x2', '122');
+            strTop.setAttribute('y2', '48');
+            strBot.setAttribute('x1', '122');
+            strBot.setAttribute('y1', '48');
+
+            bowFrame.style.transition = "transform 0.22s ease-out";
+            bowFrame.style.transformOrigin = "80px 85px";
+            bowFrame.style.transform = "translate(-5px, 5px) rotate(-4deg)";
+            setTimeout(() => {
+                bowFrame.style.transform = "translate(0px, 0px) rotate(0deg)";
+            }, 130);
+
+            // ပစ်လွှတ်မည့် မြား၏ လက်ရှိတည်နေရာ နှင့် အသဲပုံအလယ်တည့်တည့် စိုက်ဝင်မည့် နေရာ
+            const arrowRect = arrowGroup.getBoundingClientRect();
+            const heartRect = heart.getBoundingClientRect();
+
+            const startX = arrowRect.left + arrowRect.width * 0.65;
+            const startY = arrowRect.top + arrowRect.height * 0.35;
+
+            const targetX = heartRect.left + heartRect.width * 0.48;
+            const targetY = heartRect.top + heartRect.height * 0.55;
+
+            const dx = targetX - startX;
+            const dy = targetY - startY;
+            const arcLift = Math.min(110, Math.hypot(dx, dy) * 0.2);
+
+            // အရှိန်ပြင်းပြင်း ပျံသန်းချိန် (0.45 စက္ကန့်)
+            const duration = 450;
+            const startTime = performance.now();
+
+            function animateFlight(now) {
+                const elapsed = now - startTime;
+                const t = Math.min(elapsed / duration, 1);
+
+                // အစပိုင်းတွင် အရှိန်ပြင်းပြင်း ထွက်သွားစေရန် ease-out ကို အရှိန်မြှင့်ထားခြင်း
+                const easeT = 1 - Math.pow(1 - t, 2.8);
+
+                const oneMinusT = 1 - easeT;
+                const ctrlX = dx * 0.48;
+                const ctrlY = dy * 0.48 - arcLift;
+
+                const curX = 2 * oneMinusT * easeT * ctrlX + easeT * easeT * dx;
+                const curY = 2 * oneMinusT * easeT * ctrlY + easeT * easeT * dy;
+
+                const tangentX = 2 * oneMinusT * ctrlX + 2 * easeT * (dx - ctrlX);
+                const tangentY = 2 * oneMinusT * ctrlY + 2 * easeT * (dy - ctrlY);
+                const angleDeg = (Math.atan2(tangentY, tangentX) * 180) / Math.PI + 45;
+
+                arrowGroup.style.transformOrigin = "115px 55px";
+                arrowGroup.style.transform = `translate(${curX}px, ${curY}px) rotate(${angleDeg}deg)`;
+
+                if (t < 1) {
+                    requestAnimationFrame(animateFlight);
+                } else {
+                    // --- အဆင့် (၃): မြားထိပ်ဖူး အသဲပုံထဲ စိုက်ဝင်သွားပြီး အောက်ကို ပြုတ်ကျခြင်း ---
+                    arrowGroup.style.opacity = '0';
+                    stuckArrow.classList.add('visible'); // အသဲပုံထဲ စိုက်ဝင်နေသော မြားတံကို ပြသခြင်း
+                    heart.classList.add('hit');
+
+                    // စိုက်ဝင်ပြီး 0.22 စက္ကန့်အကြာမှာ အသဲပုံ + မြားတို့ အောက်ဘက်သို့ ပြုတ်ကျမည်
+                    setTimeout(() => {
+                        heartFallWrapper.classList.add('falling');
+                        createHeartBurst(targetX, targetY);
+
+                        // အောက်ကို ပြုတ်ကျပြီး 1.25 စက္ကန့်အကြာတွင် dashboard.html သို့ ကူးပြောင်းမည်
+                        setTimeout(() => {
+                            window.location.href = "dashboard.html";
+                        }, 1250);
+                    }, 220);
+                }
+            }
+
+            requestAnimationFrame(animateFlight);
+        }
+
+        function createHeartBurst(x, y) {
+            const heartContainer = document.getElementById('heartContainer');
+            const emojis = ['💖', '💗', '💓', '💞', '💘', '🌸', '✨'];
+
+            for (let i = 0; i < 28; i++) {
+                const burst = document.createElement('div');
+                burst.classList.add('burst-heart');
+                burst.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+                burst.style.left = x + 'px';
+                burst.style.top = y + 'px';
+
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 170 + 45;
+                const moveX = Math.cos(angle) * distance;
+                const moveY = Math.sin(angle) * distance;
+
+                burst.style.setProperty('--tx', `${moveX}px`);
+                burst.style.setProperty('--ty', `${moveY}px`);
+                burst.style.fontSize = (Math.random() * 15 + 15) + 'px';
+
+                heartContainer.appendChild(burst);
+
+                setTimeout(() => burst.remove(), 1100);
+            }
+        }
+    </script>
+
+</body>
+</html>

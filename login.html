@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIN Lock Screen</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <div class="phone-container">
+        <div class="pin-box">
+    <h2>✨ Pin လေး ရိုက်ပေးပါနော် 💕</h2>
+    <p class="subtitle">လျှို့ဝှက်နံပါတ်လေး ထည့်ပြီး ဝင်လိုက်ရအောင် 🌸</p>
+            <!-- ရိုက်လိုက်တဲ့ PIN ကို အစက်လေးတွေနဲ့ ပြမယ့်နေရာ -->
+            <div class="pin-dots" id="pinDots">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+
+            <!-- Error Message ပြရန်နေရာ -->
+            <p id="errorMsg" class="error-text"></p>
+
+            <!-- ဖုန်း Keypad ခလုတ်များ -->
+            <div class="keypad">
+                <button class="key" onclick="pressKey('1')">1</button>
+                <button class="key" onclick="pressKey('2')">2</button>
+                <button class="key" onclick="pressKey('3')">3</button>
+                <button class="key" onclick="pressKey('4')">4</button>
+                <button class="key" onclick="pressKey('5')">5</button>
+                <button class="key" onclick="pressKey('6')">6</button>
+                <button class="key" onclick="pressKey('7')">7</button>
+                <button class="key" onclick="pressKey('8')">8</button>
+                <button class="key" onclick="pressKey('9')">9</button>
+                <button class="key action-key" onclick="clearPin()">C</button>
+                <button class="key" onclick="pressKey('0')">0</button>
+                <button class="key action-key" onclick="deleteLast()">⌫</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>

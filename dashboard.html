@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ရွေးချယ်ရန် - Cute Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <!-- အသဲပုံလေးများ ဖြာထွက်လာမည့် နေရာ -->
+    <div id="heartContainer" class="heart-container"></div>
+
+    <div class="container">
+        <div class="card-box">
+            <!-- အပေါ်ဆုံးမှ ချစ်စရာ Badge လေး -->
+            <div class="cute-badge">🎀 Welcome Cutie 🎀</div>
+            
+            <h2>✨ ကြိုဆိုပါတယ်နော် 🌸</h2>
+            <p class="subtitle">မိမိနှစ်သက်ရာ တစ်ခုကို ရွေးချယ်ပေးပါ 💕</p>
+
+            <!-- ချစ်စရာ ခလုတ် ၂ ခု -->
+            <div class="btn-group">
+                <button id="highlandBtn" class="choice-btn highland-btn" onclick="selectHighland()">
+                    <span class="btn-emoji">⛰️🌿</span>
+                    <span>တောင်ပေါ်သား</span>
+                </button>
+
+                <button id="lowlandBtn" class="choice-btn lowland-btn" onclick="growHighland()">
+                    <span class="btn-emoji">🌾🌸</span>
+                    <span>မြေပြန့်သား</span>
+                </button>
+            </div>
+
+            <!-- ပြန်ထွက်ရန် လင့်ခ် -->
+            <a href="login.html" class="back-link">🍓 နောက်သို့ ပြန်သွားမည်</a>
+        </div>
+    </div>
+
+    <!-- ချစ်စရာ Cute Custom Alert Box -->
+    <div id="cuteAlert" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-icon">🏔️💕</div>
+            <h3>✨“ကိုယ်မင်းရဲ့ကိုကိုလုပ်ချင်တယ်”</h3>
+            <h4>“ဒီတောင်ကြီးသားနဲ့ တောင်ကြီးမှာပဲမနေချင်ဘူးလား” </h4>
+            <h5>“ခေါ်ပြပါဦး ကိုယ့်ကို…ကိုကိုလို့”🌸</h5>
+            
+            <!-- စာသားနေရာတွင် အစားထိုးထည့်သွင်းထားသော ဓာတ်ပုံ -->
+            <div class="modal-photo-box">
+                <img src="cute-photo.jpg" alt="Cute Photo" class="modal-photo">
+            </div>
+
+            <button class="modal-close-btn" onclick="closeCuteAlert(event)">အိုကေပါရှင် 💖</button>
+        </div>
+    </div>
+
+    <script>
+        let currentScale = 1;
+        const highlandBtn = document.getElementById('highlandBtn');
+        const cuteAlert = document.getElementById('cuteAlert');
+
+        // မြေပြန့်သား ခလုတ်ကို နှိပ်တိုင်း တောင်ပေါ်သား ခလုတ်ကို ကြီးလာစေရန်
+        function growHighland() {
+            currentScale += 0.25;
+            highlandBtn.style.transform = `scale(${currentScale})`;
+        }
+
+        // တောင်ပေါ်သား ခလုတ်ကို နှိပ်လိုက်လျှင် Cute Alert ဖွင့်ရန်
+        function selectHighland() {
+            cuteAlert.classList.add('show');
+        }
+
+        // Cute Alert ကို ပြန်ပိတ်ရန် နှင့် အသဲပုံများ ဖြာထွက်စေရန်
+        function closeCuteAlert(event) {
+            createHeartBurst(event); // ခလုတ်နှိပ်လိုက်သည့်နေရာမှ အသဲပုံများ ဖြာထွက်မည်
+
+            // အသဲပုံလေးတွေ ဖြာထွက်တာကို မြင်ရအောင် 0.5 စက္ကန့်နေမှ Alert Box ပိတ်မည်
+            setTimeout(() => {
+                cuteAlert.classList.remove('show');
+            }, 500);
+        }
+
+        // ခလုတ်နေရာမှ အရပ်မျက်နှာအစုံသို့ အသဲပုံများ ဖြာထွက်စေသည့် Function
+        function createHeartBurst(event) {
+            const heartContainer = document.getElementById('heartContainer');
+            const heartEmojis = ['💖', '💗', '💓', '💞', '💘', '❤️', '🌸', '✨'];
+
+            // ခလုတ်၏ အလယ်တည့်တည့် နေရာကို ယူခြင်း
+            const rect = event.target.getBoundingClientRect();
+            const startX = rect.left + rect.width / 2;
+            const startY = rect.top + rect.height / 2;
+
+            // အသဲပုံ ၂၅ ခု ဖြာထွက်စေရန်
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('burst-heart');
+                heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+
+                // စတင်ထွက်မည့်နေရာ (ခလုတ်အလယ်)
+                heart.style.left = startX + 'px';
+                heart.style.top = startY + 'px';
+
+                // ဘေးဘက် အရပ်မျက်နှာအစုံသို့ ဖြာထွက်မည့် အကွာအဝေး တွက်ချက်ခြင်း
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 160 + 60; // 60px မှ 220px အတွင်း ဖြာထွက်မည်
+                const moveX = Math.cos(angle) * distance;
+                const moveY = Math.sin(angle) * distance - 50; // အပေါ်ဘက်သို့ အနည်းငယ် ပိုမြောက်တက်စေရန်
+
+                heart.style.setProperty('--tx', `${moveX}px`);
+                heart.style.setProperty('--ty', `${moveY}px`);
+                heart.style.fontSize = (Math.random() * 14 + 16) + 'px';
+
+                heartContainer.appendChild(heart);
+
+                // Animation ပြီးသွားလျှင် ပြန်ဖျက်မည်
+                setTimeout(() => {
+                    heart.remove();
+                }, 1000);
+            }
+        }
+    </script>
+
+</body>
+</html>
